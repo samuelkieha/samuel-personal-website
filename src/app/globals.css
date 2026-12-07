@@ -1,26 +1,373 @@
 @import "tailwindcss";
 
+/* =========================================
+   SAMUEL MAKAU KIEHA
+   GLOBAL DESIGN SYSTEM
+========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand colours */
+  --color-forest: #183d32;
+  --color-ivory: #f5f1e8;
+  --color-charcoal: #252725;
+  --color-sage: #a6b5a3;
+  --color-orange: #c87543;
+  --color-white: #ffffff;
+
+  /* Backgrounds */
+  --background: var(--color-ivory);
+  --foreground: var(--color-charcoal);
+  --surface: var(--color-white);
+
+  /* Typography */
+  --font-heading: var(--font-manrope), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+
+  /* Layout */
+  --container-width: 1240px;
+  --section-spacing: 120px;
+
+  /* Effects */
+  --transition-smooth: 300ms ease;
+  --radius-small: 8px;
+  --radius-medium: 16px;
+  --radius-large: 28px;
 }
+
+/* Tailwind theme integration */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest: var(--color-forest);
+  --color-ivory: var(--color-ivory);
+  --color-sage: var(--color-sage);
+  --color-orange: var(--color-orange);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--color-charcoal);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    max-width: 70ch;
+  }
+}
+/* =========================================
+   LAYOUT UTILITIES
+========================================= */
+
+.container {
+  width: min(100% - 48px, var(--container-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-spacing);
+}
+
+/* =========================================
+   TEXT UTILITIES
+========================================= */
+
+.text-forest {
+  color: var(--color-forest);
+}
+
+.text-orange {
+  color: var(--color-orange);
+}
+
+.text-muted {
+  color: #666b65;
+}
+
+/* =========================================
+   SELECTION
+========================================= */
+
+::selection {
+  background: var(--color-forest);
+  color: var(--color-white);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --section-spacing: 80px;
+  }
+
+  .container {
+    width: min(100% - 36px, var(--container-width));
+  }
+
+  body {
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* =========================================
+   HERO SECTION ANIMATIONS
+========================================= */
+
+.hero-panel {
+  opacity: 0;
+  animation: panelEnter 900ms ease-out forwards;
+}
+
+.hero-item {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: textEnter 700ms ease-out forwards;
+}
+
+.hero-item:nth-child(1) {
+  animation-delay: 300ms;
+}
+
+.hero-item:nth-child(2) {
+  animation-delay: 500ms;
+}
+
+.hero-item:nth-child(3) {
+  animation-delay: 700ms;
+}
+
+.hero-item:nth-child(4) {
+  animation-delay: 900ms;
+}
+
+.hero-item:nth-child(5) {
+  animation-delay: 1100ms;
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes textEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-panel,
+  .hero-item {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+/* ABOUT - OUTLOOK PANEL */
+.outlook-panel {
+  width: 100%;
+  align-self: start;
+  padding: 42px;
+  border-radius: 32px;
+  background: #183D32;
+  color: #ffffff;
+  box-shadow: 0 20px 45px rgba(24, 61, 50, 0.12);
+  animation: outlookEnter 850ms ease-out both;
+}
+
+.outlook-heading {
+  margin-bottom: 28px;
+}
+
+.outlook-label {
+  margin-bottom: 16px;
+  color: #D99A70;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.outlook-title {
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.outlook-intro {
+  color: rgba(255,255,255,0.65);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.outlook-principles {
+  display: flex;
+  flex-direction: column;
+}
+
+.outlook-item {
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.18);
+  animation: outlookItemEnter 650ms ease-out both;
+}
+
+.outlook-item:nth-child(1) {
+  animation-delay: 200ms;
+}
+
+.outlook-item:nth-child(2) {
+  animation-delay: 350ms;
+}
+
+.outlook-item:nth-child(3) {
+  animation-delay: 500ms;
+}
+
+.outlook-item h4 {
+  margin-bottom: 7px;
+  color: #D99A70;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.outlook-item p {
+  color: rgba(255,255,255,0.78);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+@keyframes outlookEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes outlookItemEnter {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .outlook-panel {
+    padding: 30px 24px;
+    border-radius: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outlook-panel,
+  .outlook-item {
+    animation: none;
+  }
+}
+
+/* Seamless page transitions */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: #F5F1E8;
+}
+
+section {
+  border: none;
 }
